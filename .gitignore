@@ -1,0 +1,33 @@
+# Секреты и локальные настройки (в репозиторий попадает только .env.example)
+.env
+.env.*
+!.env.example
+
+# База данных и логи
+data/*.db
+logs/
+*.log
+
+# Исходные документы базы знаний и реестр (локальное состояние, приватные данные)
+data/knowledge/
+data/knowledge_registry.json
+data/knowledge_registry.json.imported
+
+# Скачанные модели Docling (несколько сотен МБ)
+data/docling_models/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Редакторы
+.vscode/
+.idea/
+
+# Локальные служебные файлы Claude Code
+.claude/

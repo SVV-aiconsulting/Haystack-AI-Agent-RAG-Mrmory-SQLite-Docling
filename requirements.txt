@@ -1,0 +1,30 @@
+# Требуется Python 3.11 или новее (проверено на 3.14).
+#
+# Внимание, Windows: Docling тянет torch, внутри которого есть очень длинные пути.
+# Если установка падает с ошибкой [WinError 206], включите поддержку длинных путей
+# в PowerShell от имени администратора:
+#   Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" `
+#       -Name LongPathsEnabled -Value 1 -Type DWord
+# и перезапустите терминал.
+
+# --- Телеграм-бот и хранилище диалогов ---
+aiogram==3.30.0
+aiosqlite==0.21.0
+python-dotenv==1.1.1
+httpx==0.28.1
+# Нужен только если TELEGRAM_PROXY_URL начинается с socks5://
+aiohttp-socks==0.10.1
+
+# --- Ядро: компоненты, пайплайны и агент Haystack ---
+haystack-ai==3.0.0
+
+# --- Обработка документов: Docling (PDF, DOCX, XLSX, PPTX, HTML, изображения) ---
+# Тянет torch и модели разметки — при установке скачивается около 3 ГБ.
+docling-haystack==2.0.0
+# Токенизатор OpenAI для разбиения документов по границам разделов
+docling-core[chunking-openai]==2.91.0
+# Движок для запуска русскоязычных моделей распознавания текста (OCR)
+onnxruntime==1.28.0
+
+# --- Векторная база знаний ---
+pinecone-haystack==6.3.0
